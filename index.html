@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recursion Partners — Pattern studies</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./" aria-label="Recursion Partners pattern studies">RECURSION<span>PARTNERS</span></a><span class="eyebrow">DESIGN REVIEW · TWO VARIATIONS</span></header>
+<main>
+<div class="intro"><div><p class="eyebrow">A STUDY IN CONNECTION</p><h1>Small details.<br><em>A different rhythm.</em></h1></div><p>Two patterns, brought to life. Compare the shapes and watch each one grow. Use the controls to find the right balance.</p></div>
+<section class="controls" aria-label="Preview controls">
+<div class="buttons"><button id="play" type="button">Pause</button><button id="replay" type="button">↺ Replay</button><button id="view" type="button" aria-pressed="false">Compare side by side</button></div>
+<div class="sliders"><label for="speed">Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label><label for="opacity">Flower visibility <input id="opacity" type="range" min="20" max="100" value="80"><output id="opacity-value" for="opacity">80%</output></label></div>
+<label class="progress" for="progress">Animation progress <input id="progress" type="range" min="0" max="1000" value="0"><output id="progress-value" for="progress">0%</output></label>
+</section>
+<div id="studies" class="studies">
+<section class="study" aria-labelledby="title-1"><div class="study-head"><div><span class="number">01</span><h2 id="title-1">The flower grid</h2></div><span class="tag">8px grid</span></div><div class="art"><canvas id="flower" role="img" aria-label="Four-petal red pixel flowers unfolding one by one over a fine blue check pattern"></canvas></div><div class="study-foot"><p>Soft checks. Familiar four-petal flowers. A gentle, individual reveal.</p><a href="01-flower-8px-grid.svg" download>Download SVG ↗</a></div></section>
+<section class="study" aria-labelledby="title-2"><div class="study-head"><div><span class="number">02</span><h2 id="title-2">The woven thread</h2></div><span class="tag">How We Invest</span></div><div class="art"><canvas id="weave" role="img" aria-label="Red diamond pointers growing from three clean stepped threads on a blue woven grid"></canvas></div><div class="study-foot"><p>A wider weave. Diamond pointers. Growth begins at the thread ends.</p><a href="02-how-we-invest-weave.svg" download>Download SVG ↗</a></div></section>
+</div>
+<footer><p>For feedback: Which pattern feels right? Is the movement calm enough? Does the spacing feel balanced?</p><span>RECURSION PARTNERS · PATTERN STUDIES</span></footer>
+</main>
+</body></html>
