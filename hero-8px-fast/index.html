@@ -90,7 +90,7 @@ button:hover { border-color:var(--red); }
         "bibibibibibibibibibibibibibibibibibibibibibibibibibibibibibi",
       ];
   // All times are seconds. Flowers begin on the same frame as thread contact.
-  const timing = { blue: .2, textStart: .2, title: .25, threadStart: .45, thread: .75, flowers: .3 };
+  const timing = { blue: .2, textStart: .2, title: .6, threadStart: .8, thread: .3, flowerWave: .16, flowerBloom: .24 };
   const redStart = timing.threadStart;
   const flowerStart = redStart + timing.thread;
   const finalFrame = 1.5;
@@ -202,7 +202,12 @@ button:hover { border-color:var(--red); }
           const petals = [[0,-1],[-1,0],[1,0],[0,1]].map(([dx,dy]) => ({ left: cx + dx * redCell, top: cy - redCell + dy * redCell }));
           flowerPath.push({ left: cx, top: cy, petals });
         }
-        flowerPath.sort((a, b) => a.top - b.top || b.left - a.left);
+        flowerPath.sort((a, b) => b.left - a.left || a.top - b.top);
+        const right = Math.max(...flowerPath.map(flower => flower.left));
+        const left = Math.min(...flowerPath.map(flower => flower.left));
+        flowerPath.forEach(flower => {
+          flower.delay = (right - flower.left) / Math.max(1, right - left) * timing.flowerWave;
+        });
         layout = { width, height, unit, x, y, ratio, textBottom, flowerPath };
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
         cloth(motion.time);
@@ -213,15 +218,13 @@ button:hover { border-color:var(--red); }
         ctx.fillStyle = colors['.'];
         ctx.fillRect(0, 0, Math.ceil(width), Math.ceil(height));
 
-        // Reveal the finished blue weave from its center, expanding down and out.
+        // Slide the entire full-width weave down. Its size never changes.
         const columns = Math.ceil(width / blueCell);
         const stripTop = y + 17 * unit;
         const blue = 1 - Math.pow(1 - clamp(time / timing.blue), 3);
         if (blue > 0) {
           ctx.save();
-          ctx.beginPath();
-          ctx.rect(width * (1 - blue) / 2, stripTop, width * blue, (height - stripTop) * blue);
-          ctx.clip();
+          ctx.translate(0, -height * (1 - blue));
           for (let col = 0; col < columns; col++) {
             const left = width - (col + 1) * blueCell;
             const sample = 59 - Math.floor(col / 2) % 56;
@@ -251,10 +254,12 @@ button:hover { border-color:var(--red); }
             y + (from.row + (to.row - from.row) * fraction) * blueCell, blueCell, blueCell, colors.r);
         }
 
-        // All flowers respond together on contact. No per-flower delay.
-        const progress = clamp((time - flowerStart) / timing.flowers);
+        // On contact, overlapping blooms travel from right to left.
         ctx.fillStyle = colors.r;
-        flowerPath.forEach(flower => bloom(ctx, flower.petals, redCell, progress));
+        flowerPath.forEach(flower => {
+          const progress = clamp((time - flowerStart - flower.delay) / timing.flowerBloom);
+          bloom(ctx, flower.petals, redCell, progress);
+        });
         ctx.globalAlpha = 1;
       }
 
@@ -289,7 +294,7 @@ button:hover { border-color:var(--red); }
       el.style.transform = `translateY(${8 * (1 - p)}px)`;
     }
     section.dataset.progress = elapsed.toFixed(2);
-    section.dataset.phase = elapsed < .2 ? 'blue' : elapsed < .45 ? 'text' : elapsed < 1.2 ? 'thread' : elapsed < total ? 'flowers' : 'complete';
+    section.dataset.phase = elapsed < timing.blue ? 'blue' : elapsed < redStart ? 'text' : elapsed < flowerStart ? 'thread' : elapsed < total ? 'flowers' : 'complete';
     scrub.value = elapsed;
     scrub.setAttribute('aria-valuetext', elapsed.toFixed(2) + ' seconds');
   }
