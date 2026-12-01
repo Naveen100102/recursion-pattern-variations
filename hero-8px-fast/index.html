@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recursion Partners — 1.5s Hero Variation</title>
-<meta name="description" content="A standalone 1.5-second hero variation with an 8px flower reveal.">
+<title>Recursion Partners — 2.8s Hero Variation</title>
+<meta name="description" content="A standalone 2.8-second hero variation with an 8px flower reveal.">
 <style>
 * { box-sizing: border-box; }
 :root { --paper:#fffdfb; --ink:#202224; --red:#ce0112; }
@@ -40,7 +40,7 @@ button:hover { border-color:var(--red); }
 <nav aria-label="Main"><a class="approach" href="https://recursion-partners-ed.webflow.io/#our-principles" target="_blank" rel="noopener">Our Approach</a><a class="conversation" href="https://recursion-partners-ed.webflow.io/#get-in-touch" target="_blank" rel="noopener">Start a Conversation</a></nav>
 </div></header>
 <main id="home-hero"><canvas aria-hidden="true"></canvas><div class="home_hero_content"><h1>Building category leaders with the <em>customer-obsessed.</em></h1></div></main>
-<div class="controls" role="group" aria-label="Animation test controls"><span>8PX · 1.5 SECONDS</span><input id="scrub" type="range" min="0" max="1.5" step="0.01" value="0" aria-label="Animation progress"><button id="pause" type="button">Pause</button><button id="replay" type="button">Replay</button></div>
+<div class="controls" role="group" aria-label="Animation test controls"><span>8PX · 2.8 SECONDS</span><input id="scrub" type="range" min="0" max="2.8" step="0.01" value="0" aria-label="Animation progress"><button id="pause" type="button">Pause</button><button id="replay" type="button">Replay</button></div>
 <script>
 (() => {
   const section = document.querySelector('#home-hero');
@@ -90,10 +90,10 @@ button:hover { border-color:var(--red); }
         "bibibibibibibibibibibibibibibibibibibibibibibibibibibibibibi",
       ];
   // All times are seconds. Flowers begin on the same frame as thread contact.
-  const timing = { blue: .2, textStart: .2, title: .6, threadStart: .8, thread: .3, flowerWave: .16, flowerBloom: .24 };
+  const timing = { blue: .45, textStart: .45, title: .6, threadStart: 1.05, thread: .7, flowerWave: .45, flowerBloom: .6 };
   const redStart = timing.threadStart;
   const flowerStart = redStart + timing.thread;
-  const finalFrame = 1.5;
+  const finalFrame = 2.8;
       const motion = { time: 0 };
       const horizon = Array.from(weave[0], (_, x) => weave.findIndex(row => "ibB".includes(row[x])));
       const clamp = n => Math.max(0, Math.min(1, n));
