@@ -218,13 +218,16 @@ button:hover { border-color:var(--red); }
         ctx.fillStyle = colors['.'];
         ctx.fillRect(0, 0, Math.ceil(width), Math.ceil(height));
 
-        // Slide the entire full-width weave down. Its size never changes.
+        // Slide down from the central horizon. Keep the weave full width and full size.
         const columns = Math.ceil(width / blueCell);
         const stripTop = y + 17 * unit;
         const blue = 1 - Math.pow(1 - clamp(time / timing.blue), 3);
         if (blue > 0) {
           ctx.save();
-          ctx.translate(0, -height * (1 - blue));
+          ctx.beginPath();
+          ctx.rect(0, stripTop, width, height - stripTop);
+          ctx.clip();
+          ctx.translate(0, -(height - stripTop) * (1 - blue));
           for (let col = 0; col < columns; col++) {
             const left = width - (col + 1) * blueCell;
             const sample = 59 - Math.floor(col / 2) % 56;
